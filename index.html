@@ -17,14 +17,13 @@
         padding: 4px 8px; /* 内側の余白 */
         border-radius: 4px;
     }
+    /*基本設定：ここから*/
     /* 背景色設定 */
     body{
         background-color: #fffafa; /* カラーコードsnow */
         margin: 0; /* 内側の余白 */
         min-height: 100vh; /* 要素の高さの最小値を100％にする */
-        transform: scale(0.8);
-        transform-origin: top left; /* 左上を起点に縮小 */
-        width: 125%                 /* scale(0.8) の逆数（1÷0.8 = 1.25）を指定して幅の崩れを防ぐ */
+        max-width: 100%;
     }
     /*外枠(はみ出た部分を隠す)*/
     .wrap{
@@ -58,6 +57,7 @@
     .slideshow:hover {
         animation-play-state: paused;
     }
+    /*基本設定：ここまで*/
 
     </style>
 </head>
