@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base target="_self">
+    <title>memento — 使い方と仕組み | XBP</title>
+    <link rel="icon" href="../images/favicon.XR.PNG" sizes="any"> <!--ファビコン設定-->
+    <style>
+    /* 上部の固定文字設定 */
+    .top-left-fixed{
+        position: flex;
+        top: 10px;
+        left: 10px;
+        font-size: 18px;
+        color: #708090; /* カラーコードslategray */
+        x-index: 9999; /* ほかの要素より手前に表示 */
+        background-color: #dcdcdc; /* カラーコードgainsboro */
+        padding: 4px 8px; /* 内側の余白 */
+        border-radius: 4px;
+    }
+    /* 背景色設定 */
+    body{
+        background-color: #fffafa; /* カラーコードsnow */
+        margin: 0; /* 内側の余白 */
+        min-height: 100vh; /* 要素の高さの最小値を100％にする */
+    }
+    /*外枠(はみ出た部分を隠す)*/
+    .wrap{
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+    }
+    /*横並びにする部分*/
+    .slideshow{
+        display: flex;
+        width: max-content;
+        animation: slideMove 20s linear infinite;
+    }
+    /*各スライドのタイトル*/
+    .content{
+        width: 400px;
+        height: 60px;
+        background-color: #d3d3d3;/*カラーコードlightgray*/
+        margin-right: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    /*アニメーションの定義*/
+    @keyframes slideMove {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+    /*マウスを乗せたときに動きを止める*/
+    .slideshow:hover {
+        animation-play-state: paused;
+    }
+    /*画像横並びの設定*/
+    .image-link-box {
+        display: flex;         /* 横並びにする */
+        gap: 30px;             /* 画像と画像の間のすき間 */
+        justify-content: center; /* 中央に配置 */
+        margin: 0px 30px 50px 30px;
+    }
+    .image-link-box a {
+        display: block;      /* リンクのクリックエリアを画像全体に広げる */
+        max-width: 100%;     /* 親要素からはみ出さないようにする */
+    } 
+    /* 画像（imgタグ）のレスポンシブ対応 */
+    .image-link-box img {
+        width: 100%;         /* 幅いっぱいに広げる */
+        height: auto;        /* 縦横比を維持する */
+        vertical-align: bottom; /* 画像の下に謎の隙間ができるのを防ぐ */
+        justify-content: center;
+    }
+    /* マウスを乗せたときの処理 */
+    .floating-img:hover {
+         /* Y軸（縦方向）に-10px移動させて上に浮かせる */
+        transform: translateY(-10px);
+      
+        /* ぼかした影をつけて立体感を出す */
+        /* 構造: 左右のズレ 上下のズレ ぼかしの強さ 影の色 */
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    :root {
+        color-scheme: light;
+        --ink: #1b1b1b;
+        --muted: #707070;
+        --paper: #f1f1ef;
+        --card: #fbfbf9;
+        --line: #d8d8d5;
+        --accent: #252525;
+        --accent-light: #c9c9c5;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        line-height: 1.8;
+    }
+    .top-left-fixed {
+        position: absolute;
+        top: 22px;
+        left: max(24px, calc((100% - 1120px) / 2));
+        z-index: 2;
+        background: transparent;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .12em;
+    }
+    .masthead {
+        padding: 48px 24px 24px;
+        text-align: center;
+    }
+    .masthead .brand {
+        color: var(--accent);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(42px, 8vw, 72px);
+        letter-spacing: .12em;
+        line-height: 1;
+    }
+    .masthead .tagline {
+        display: inline-block;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: .2em;
+    }
+    .wrap {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 254, 250, .68);
+    }
+    .slideshow {
+        animation-duration: 24s;
+    }
+    .content {
+        flex: 0 0 max(190px, calc(100vw / 3));
+        box-sizing: border-box;
+        width: auto;
+        min-width: 190px;
+        height: 48px;
+        margin: 0;
+        background: transparent;
+        font-size: 13px;
+    }
+    .content a {
+        color: var(--muted) !important;
+        letter-spacing: .04em;
+    }
+    .content a:hover {
+        color: var(--accent) !important;
+    }
+    .guide {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 54px 0 96px;
+    }
+    .hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(32px, 7vw, 76px);
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fffefa;
+    }
+    .hero::after {
+        position: absolute;
+        right: -66px;
+        bottom: -156px;
+        width: 360px;
+        height: 360px;
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 50%;
+        box-shadow: 0 0 0 36px rgba(255, 255, 255, .035), 0 0 0 72px rgba(255, 255, 255, .025);
+        content: "";
+        pointer-events: none;
+    }
+    .eyebrow {
+        margin: 0 0 14px;
+        color: var(--accent-light);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .2em;
+    }
+    .hero h1 {
+        max-width: 680px;
+        margin: 0;
+        font-family: Georgia, "Yu Mincho", serif;
+        font-size: clamp(36px, 7vw, 68px);
+        font-weight: 500;
+        letter-spacing: .02em;
+        line-height: 1.25;
+    }
+    .hero-copy {
+        max-width: 520px;
+        margin: 20px 0 0;
+        color: rgba(255, 254, 250, .78);
+        font-size: 15px;
+    }
+    .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+    }
+    .hero-meta span {
+        padding: 5px 12px;
+        border: 1px solid rgba(255, 255, 255, .3);
+        border-radius: 30px;
+        color: #fffefa;
+        font-size: 11px;
+        letter-spacing: .04em;
+    }
+    .section {
+        margin-top: 72px;
+    }
+    .section-heading {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        margin: 0 0 24px;
+    }
+    .section-heading .number {
+        color: #777;
+        font-family: Georgia, serif;
+        font-size: 14px;
+        letter-spacing: .12em;
+    }
+    .section-heading h2 {
+        margin: 0;
+        font-family: Georgia, "Yu Mincho", serif;
+        font-size: clamp(25px, 4vw, 34px);
+        font-weight: 500;
+    }
+    .section-intro {
+        max-width: 680px;
+        margin: -8px 0 26px;
+        color: var(--muted);
+        font-size: 14px;
+    }
+    .feature-grid, .steps, .manifest-grid {
+        display: grid;
+        gap: 16px;
+    }
+    .feature-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .feature-card, .step-card, .manifest-card {
+        margin: 0;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--card);
+    }
+    .card-label {
+        display: block;
+        margin-bottom: 12px;
+        color: #777;
+        font-family: Georgia, serif;
+        font-size: 12px;
+        letter-spacing: .14em;
+    }
+    .feature-card h3, .step-card h3, .manifest-card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+    }
+    .feature-card p, .step-card p, .manifest-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+    }
+    .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        counter-reset: step;
+    }
+    .step-card {
+        counter-increment: step;
+    }
+    .step-card .card-label::before {
+        content: "STEP 0" counter(step);
+    }
+    .notice {
+        display: flex;
+        gap: 16px;
+        margin-top: 20px;
+        padding: 20px 24px;
+        border-left: 3px solid #666;
+        background: #e7e7e4;
+        color: #444;
+        font-size: 13px;
+    }
+    .notice strong {
+        flex: 0 0 auto;
+    }
+    .manifest-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .manifest-card code {
+        padding: 2px 6px;
+        border-radius: 3px;
+        background: #ededeb;
+        color: #333;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12px;
+    }
+    .code-panel {
+        overflow: hidden;
+        border: 1px solid #292929;
+        border-radius: 7px;
+        background: #202020;
+    }
+    .code-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+        color: #d0d0ce;
+        font-size: 11px;
+        letter-spacing: .08em;
+    }
+    .code-title span:last-child {
+        color: #a7a7a3;
+        font-family: Consolas, "Courier New", monospace;
+    }
+    .code-panel pre {
+        overflow-x: auto;
+        margin: 0;
+        padding: 22px;
+        color: #e4e4e1;
+        font: 12px/1.8 Consolas, "Courier New", monospace;
+        tab-size: 2;
+    }
+    .code-note {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+    }
+    .closing {
+        margin-top: 72px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+    }
+    @media (max-width: 720px) {
+        .top-left-fixed {
+            position: static;
+            display: block;
+            padding: 16px 20px 0;
+            text-align: left;
+        }
+        .masthead {
+            padding-top: 24px;
+        }
+        .guide {
+            width: min(100% - 32px, 560px);
+            padding-top: 28px;
+        }
+        .feature-grid, .steps, .manifest-grid {
+            grid-template-columns: 1fr;
+        }
+        .section {
+            margin-top: 52px;
+        }
+        .notice {
+            display: block;
+        }
+        .notice strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        .slideshow {
+            animation: none;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="top-left-fixed">Ray's Portfolio</div>
+    <div class="masthead">
+        <div class="brand">XBP</div>
+        <span class="tagline">ANTHROPOLOGY × DESIGN × TECHNOLOGY × BUSINESS</span>
+    </div>
+
+    <div class="wrap">
+        <div class="slideshow">
+            <div class="content"><a href="../digi_fab/index.html" style="color: #808080;">デジタルファブリケーション</a></div>
+            <div class="content"><a href="./index.html" style="color: #808080;">デザイン演習ⅠⅡ</a></div>
+            <div class="content"><a href="../index.html" style="color: #808080;">Topページ</a></div>
+            <div class="content"><a href="../digi_fab/index.html" style="color: #808080;">デジタルファブリケーション</a></div>
+            <div class="content"><a href="./index.html" style="color: #808080;">デザイン演習ⅠⅡ</a></div>
+            <div class="content"><a href="../index.html" style="color: #808080;">Topページ</a></div>
+        </div>
+    </div>
+    <main class="guide">
+        <section class="hero" aria-labelledby="page-title">
+            <p class="eyebrow">A LITTLE GUIDE TO MEMENTO</p>
+            <h1 id="page-title">好きなものを、<br>写真で集める。</h1>
+            <p class="hero-copy">memento は、写真に日付やひとことを添えて、自分だけのコレクションをつくる小さなウェブアプリです。日々の「好き」を、あとから見返せるかたちに残します。</p>
+            <div class="hero-meta">
+                <span>写真と日付</span>
+                <span>ひとことメモ</span>
+                <span>ブラウザーに保存</span>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="features-title">
+            <div class="section-heading">
+                <span class="number">01 / ABOUT</span>
+                <h2 id="features-title">memento でできること</h2>
+            </div>
+            <p class="section-intro">思い出やお気に入りを、テーマごとのコレクションにまとめて楽しめます。</p>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="card-label">COLLECT</span>
+                    <h3>好きなテーマで集める</h3>
+                    <p>お気に入りのものや出来事を、自分だけのコレクションとして整理できます。ウェブお試し版では最大3つまで作成できます。</p>
+                </article>
+                <article class="feature-card">
+                    <span class="card-label">REMEMBER</span>
+                    <h3>写真に記録を添える</h3>
+                    <p>写真に日付と短いひとことを添えて、撮ったときの気分や背景も一緒に残せます。</p>
+                </article>
+                <article class="feature-card">
+                    <span class="card-label">REVISIT</span>
+                    <h3>自分のペースで見返す</h3>
+                    <p>集めた写真とメモをコレクションごとに眺めて、小さな発見や思い出を振り返れます。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="howto-title">
+            <div class="section-heading">
+                <span class="number">02 / HOW TO</span>
+                <h2 id="howto-title">使い方</h2>
+            </div>
+            <div class="steps">
+                <article class="step-card">
+                    <span class="card-label"></span>
+                    <h3>コレクションをつくる</h3>
+                    <p>集めたいものに合わせて、コレクションを作成します。まずはテーマをひとつ決めてみましょう。</p>
+                </article>
+                <article class="step-card">
+                    <span class="card-label"></span>
+                    <h3>写真とメモを追加する</h3>
+                    <p>残しておきたい写真を選び、日付やひとことを添えて記録します。</p>
+                </article>
+                <article class="step-card">
+                    <span class="card-label"></span>
+                    <h3>コレクションを楽しむ</h3>
+                    <p>追加した記録を見返したり、同じテーマの写真を少しずつ増やしたりして楽しみます。</p>
+                </article>
+            </div>
+            <aside class="notice">
+                <strong>保存について</strong>
+                <span>記録は利用中のブラウザー内に保存されます。クラウド同期やバックアップはありません。ブラウザーのデータを削除すると失われるため、大切な写真は別の場所にも保存してください。ウェブお試し版は最大3コレクションで、購入・課金はありません。</span>
+            </aside>
+        </section>
+
+        <section class="section" aria-labelledby="manifest-title">
+            <div class="section-heading">
+                <span class="number">03 / UNDER THE HOOD</span>
+                <h2 id="manifest-title">コード解説</h2>
+            </div>
+            <p class="section-intro">Web アプリをホーム画面に追加したときの名前や見た目、起動方法などをブラウザーに伝える設定ファイルです。写真やメモそのものを保存するファイルではありません。</p>
+            <div class="manifest-grid">
+                <article class="manifest-card">
+                    <h3>アプリの名前と説明</h3>
+                    <p><code>name</code> は正式名称、<code>short_name</code> はアイコン下などに使う短い名前、<code>description</code> はアプリの説明です。<code>lang</code> は表示言語を表します。</p>
+                </article>
+                <article class="manifest-card">
+                    <h3>起動する場所と表示</h3>
+                    <p><code>id</code> はアプリを識別する値、<code>start_url</code> は起動時のページ、<code>scope</code> はアプリとして扱う範囲です。<code>display</code> の <code>standalone</code> はブラウザーのアドレスバーを省いたアプリ風表示を指定します。<code>display_override</code> は対応環境向けの表示候補です。</p>
+                </article>
+                <article class="manifest-card">
+                    <h3>画面の色と向き</h3>
+                    <p><code>orientation</code> は画面の向き（<code>any</code> は固定しない設定）、<code>background_color</code> は起動時の背景色、<code>theme_color</code> はブラウザー UI のテーマ色です。</p>
+                </article>
+                <article class="manifest-card">
+                    <h3>分類とアイコン</h3>
+                    <p><code>categories</code> はアプリの分類です。<code>icons</code> にはアイコン画像の場所・サイズ・形式を列挙し、<code>purpose</code> で通常用（<code>any</code>）かマスク対応用（<code>maskable</code>）かを指定します。</p>
+                </article>
+            </div>
+            <div class="code-panel" style="margin-top: 20px;">
+                <div class="code-title">
+                    <span>PROJECT FILE</span>
+                    <span>manifest.webmanifest</span>
+                </div>
+                <pre><code>{
+  "id": "./",
+  "name": "memento — 写真のコレクション",
+  "short_name": "memento",
+  "description": "写真に日付やひとことを添えて、自分だけのコレクションを作れます。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f5f5f5",
+  "theme_color": "#f5f5f5",
+  "categories": ["photo", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}</code></pre>
+            </div>
+            <p class="code-note">このページでは元の manifest の内容をそのまま掲載しています。各 <code>src</code> はアプリ内のアイコン画像を指す相対パスです。</p>
+        </section>
+
+        <footer class="closing">memento / A personal collection of little things.</footer>
+    </main>
+</body>

@@ -67,3 +67,530 @@ a:hover {
     color: #F90;
     text-decoration: underline;
 }
+
+/* git1.html */
+body.git-page {
+    min-height: 100vh;
+    margin: 0;
+    padding-bottom: 36px;
+    background: radial-gradient(ellipse at 12% 8%, rgba(255, 255, 255, .65), transparent 30%), #e9e1d5;
+    color: #453b31;
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.75;
+}
+
+body.git-page nav {
+    position: absolute;
+    top: 26px;
+    right: max(24px, calc((100% - 1040px) / 2));
+    z-index: 1;
+    margin: 0;
+}
+
+body.git-page nav a {
+    display: inline-block;
+    padding: 8px 17px;
+    border: 1px solid rgba(255, 248, 235, .48);
+    border-radius: 30px;
+    color: #fff8eb;
+    font-size: 12px;
+    letter-spacing: .14em;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+body.git-page nav a:visited {
+    color: #fff8eb;
+}
+
+body.git-page nav a:hover,
+body.git-page nav a:focus-visible {
+    border-color: #fff8eb;
+    background: #fff8eb;
+    color: #55483a;
+    text-decoration: none;
+}
+
+body.git-page .cafe-cover {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(94px, 12vw, 142px) 24px 86px;
+    background: linear-gradient(120deg, #51483d, #756854);
+    color: #fff8eb;
+}
+
+body.git-page .cafe-cover::after {
+    position: absolute;
+    top: 50%;
+    right: max(24px, calc((100% - 1040px) / 2));
+    width: clamp(180px, 28vw, 340px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 22px, rgba(255, 248, 235, .11) 23px 24px, transparent 25px 42px);
+    content: "";
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+body.git-page .cafe-cover h1 {
+    position: relative;
+    z-index: 1;
+    width: min(1040px, 100%);
+    margin: 0 auto;
+    color: #fff8eb;
+    font-family: Georgia, "Yu Mincho", serif;
+    font-size: clamp(42px, 7vw, 70px);
+    font-weight: 500;
+    letter-spacing: .08em;
+    line-height: 1.2;
+}
+
+body.git-page .cafe-notes {
+    position: relative;
+    width: min(1040px, calc(100% - 40px));
+    box-sizing: border-box;
+    margin: -28px auto 56px;
+    padding: clamp(24px, 6vw, 64px);
+    border: 1px solid #e2d6c5;
+    border-radius: 8px;
+    background: repeating-linear-gradient(0deg, #fcf8f0 0, #fcf8f0 34px, #faf6ed 35px);
+    box-shadow: 0 18px 50px rgba(75, 58, 39, .1);
+}
+
+body.git-page .cafe-intro > h2:first-child {
+    margin: 0 0 14px;
+    color: #504538;
+    font-family: Georgia, "Yu Mincho", serif;
+    font-size: clamp(23px, 3.2vw, 34px);
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+body.git-page .cafe-lead {
+    max-width: 720px;
+    margin: 0;
+    color: #756858;
+    font-size: 15px;
+}
+
+body.git-page .cafe-pullquote {
+    margin: 28px 0 0;
+    padding: 20px 24px;
+    border-left: 3px solid #a28b69;
+    border-radius: 0 5px 5px 0;
+    background: #f0e9dc;
+    color: #625440;
+    font-size: clamp(18px, 2.3vw, 23px);
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+body.git-page .cafe-pullquote u {
+    text-decoration-color: #b19a77;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+}
+
+body.git-page .cafe-process {
+    margin-top: 64px;
+}
+
+body.git-page .cafe-section-title,
+body.git-page .cafe-step h2 {
+    margin: 0 0 22px;
+    padding: 0 0 14px;
+    border: 0;
+    border-bottom: 1px solid #ded2c0;
+    background: transparent;
+    color: #554a3c;
+    font-family: Georgia, "Yu Mincho", serif;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+body.git-page .cafe-section-title::before {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin: 0 12px 4px 0;
+    border-radius: 50%;
+    background: #a18b68;
+    content: "";
+}
+
+body.git-page .cafe-step-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+body.git-page .cafe-step {
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+    border: 1px solid #e8dece;
+    border-radius: 6px;
+    background: rgba(255, 253, 248, .9);
+    box-shadow: 0 6px 18px rgba(80, 62, 42, .045);
+}
+
+body.git-page .cafe-step h3 {
+    margin: 0 0 16px;
+    color: #554a3d;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.75;
+}
+
+body.git-page .cafe-step p {
+    margin: 0;
+    color: #766b5d;
+    font-size: 13px;
+}
+
+body.git-page .cafe-step img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 16px auto 0;
+    padding: 7px;
+    border: 1px solid #eee4d5;
+    border-radius: 4px;
+    background: #fffefa;
+    box-shadow: 0 7px 18px rgba(75, 58, 39, .1);
+}
+
+body.git-page .cafe-note {
+    margin: 18px 0 26px;
+    padding: 11px 16px;
+    border-left: 2px solid #b5a27f;
+    background: #f1ebdf;
+    color: #82745f;
+    font-size: 12px;
+}
+
+body.git-page .cafe-followup {
+    margin-top: 20px;
+}
+
+body.git-page .cafe-ending {
+    margin-top: 54px;
+    padding-top: 22px;
+    border-top: 1px solid #ded2c0;
+    text-align: center;
+}
+
+body.git-page .cafe-ending a {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1px solid #79684f;
+    border-radius: 30px;
+    background: #665746;
+    color: #fff8eb;
+    font-size: 14px;
+    letter-spacing: .04em;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+body.git-page .cafe-ending a:visited {
+    color: #fff8eb;
+}
+
+body.git-page .cafe-ending a:hover,
+body.git-page .cafe-ending a:focus-visible {
+    background: #81705a;
+    color: #fff8eb;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+    body.git-page nav {
+        top: 18px;
+        right: 16px;
+    }
+
+    body.git-page .cafe-cover {
+        padding: 90px 22px 72px;
+    }
+
+    body.git-page .cafe-cover::after {
+        right: -56px;
+        opacity: .55;
+    }
+
+    body.git-page .cafe-notes {
+        width: calc(100% - 24px);
+        margin-top: -20px;
+        padding: 24px 18px;
+    }
+
+    body.git-page .cafe-step-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    body.git-page .cafe-step {
+        padding: 18px;
+    }
+
+    body.git-page .cafe-process {
+        margin-top: 48px;
+    }
+}
+
+/* html1.html */
+body.html-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(180deg, #d8effb 0, #edf7fc 360px, #f3f8fb 100%);
+    color: #29455c;
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.8;
+}
+
+body.html-page .sky-page {
+    min-height: 100vh;
+    padding-bottom: 56px;
+}
+
+body.html-page .sky-back {
+    position: absolute;
+    top: 24px;
+    right: max(24px, calc((100% - 960px) / 2));
+    z-index: 2;
+    margin: 0;
+}
+
+body.html-page .sky-back a {
+    display: inline-block;
+    padding: 8px 17px;
+    border: 1px solid rgba(48, 96, 126, .3);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, .48);
+    color: #315a78;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+body.html-page .sky-back a:visited {
+    color: #315a78;
+}
+
+body.html-page .sky-back a:hover,
+body.html-page .sky-back a:focus-visible {
+    border-color: #315a78;
+    background: #315a78;
+    color: #fff;
+    text-decoration: none;
+}
+
+body.html-page .sky-header {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(80px, 12vw, 130px) 24px 84px;
+    background: linear-gradient(135deg, #a9d8f1, #d8eef9);
+}
+
+body.html-page .sky-header::before,
+body.html-page .sky-header::after {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .36);
+    content: "";
+    pointer-events: none;
+}
+
+body.html-page .sky-header::before {
+    top: -110px;
+    right: 8%;
+    width: clamp(220px, 32vw, 390px);
+    aspect-ratio: 1;
+    box-shadow: -150px 150px 0 -45px rgba(255, 255, 255, .34),
+                130px 160px 0 -65px rgba(255, 255, 255, .28);
+}
+
+body.html-page .sky-header::after {
+    right: 19%;
+    bottom: -180px;
+    width: 300px;
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, .42);
+    background: transparent;
+}
+
+body.html-page .sky-header h1 {
+    position: relative;
+    z-index: 1;
+    width: min(960px, 100%);
+    margin: 0 auto;
+    color: #244b68;
+    font-family: Georgia, "Yu Mincho", serif;
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 500;
+    letter-spacing: .08em;
+    line-height: 1.2;
+}
+
+body.html-page .sky-content {
+    position: relative;
+    width: min(960px, calc(100% - 40px));
+    box-sizing: border-box;
+    margin: -28px auto 0;
+    padding: clamp(24px, 6vw, 60px);
+    border: 1px solid #dceaf2;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 18px 48px rgba(53, 105, 139, .1);
+}
+
+body.html-page .sky-intro h2,
+body.html-page .sky-tags h2 {
+    margin: 0 0 18px;
+    color: #315a78;
+    font-family: Georgia, "Yu Mincho", serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+body.html-page .sky-intro p {
+    margin: 0;
+    color: #526d80;
+    font-size: 16px;
+}
+
+body.html-page .sky-intro u {
+    text-decoration-color: #7fb9db;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+body.html-page .sky-highlight {
+    margin-top: 28px !important;
+    padding: 18px 22px;
+    border-left: 3px solid #78b9df;
+    border-radius: 0 7px 7px 0;
+    background: #edf7fc;
+    color: #3a617c !important;
+}
+
+body.html-page .sky-tags {
+    margin-top: 54px;
+}
+
+body.html-page .sky-tags h2 {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #dceaf2;
+}
+
+body.html-page .sky-tags table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid #d9e8f1;
+    border-radius: 8px;
+    background: #fff;
+    text-align: left;
+}
+
+body.html-page .sky-tags th,
+body.html-page .sky-tags td {
+    padding: 13px 17px;
+    border-bottom: 1px solid #e6eff5;
+}
+
+body.html-page .sky-tags th {
+    background: #e8f4fb;
+    color: #345b77;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+body.html-page .sky-tags td:first-child {
+    width: 26%;
+    color: #376d91;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+body.html-page .sky-tags tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+body.html-page .sky-tags tbody tr:nth-child(even) {
+    background: #f7fbfd;
+}
+
+body.html-page .sky-tags tbody tr:hover {
+    background: #edf7fc;
+}
+
+body.html-page .sky-reference {
+    margin-top: 42px;
+    padding: 20px 22px;
+    border-radius: 7px;
+    background: #f2f8fb;
+}
+
+body.html-page .sky-reference h3 {
+    margin: 0 0 8px;
+    color: #526d80;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+body.html-page .sky-reference a {
+    color: #287eaa;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #a6d2e8;
+    text-underline-offset: 3px;
+}
+
+body.html-page .sky-reference a:visited {
+    color: #287eaa;
+}
+
+body.html-page .sky-reference a:hover,
+body.html-page .sky-reference a:focus-visible {
+    color: #165c82;
+    text-decoration-color: currentColor;
+}
+
+@media (max-width: 600px) {
+    body.html-page .sky-back {
+        top: 15px;
+        right: 16px;
+    }
+
+    body.html-page .sky-header {
+        padding: 82px 22px 70px;
+    }
+
+    body.html-page .sky-content {
+        width: calc(100% - 24px);
+        margin-top: -20px;
+        padding: 24px 18px;
+    }
+
+    body.html-page .sky-tags th,
+    body.html-page .sky-tags td {
+        padding: 11px 10px;
+    }
+
+    body.html-page .sky-tags td:first-child {
+        width: auto;
+        font-size: 12px;
+    }
+
+    body.html-page .sky-reference {
+        padding: 17px;
+    }
+}

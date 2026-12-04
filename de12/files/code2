@@ -16,10 +16,10 @@ def start_game():
         if choice =="1":
             print("水を与えた")
             counts_water[choice] += 1 #水カウントを1増やす
-            if counts_water-counts_light>=30:
+            if counts_water["1"]-counts_light["2"]>=30:
                 print("水の与えすぎでエラ呼吸に進化した！！")
                 fishplant_game()
-            if counts_water ==100:
+            if counts_water["1"] ==100:
                 print("植物は元気に育った。")
                 print("end1:成功エンド")
                 print("遊んでいただきありがとうございました。是非他のエンドも見つけてみてください。")
@@ -29,7 +29,7 @@ def start_game():
         elif choice =="2":
             print("光を与えた")
             counts_light[choice] +=1 #光カウントを1増やす
-            if counts_light-counts_water>=10:
+            if counts_light["2"]-counts_water["1"]>=10:
                 print("植物は干からびてしまった…")
                 print("end2:干物エンド")
                 print("新しく始めますか？")
@@ -38,7 +38,7 @@ def start_game():
                     start_game()
                 else:
                     print("その選択肢はありません。")
-            if counts_light ==100:
+            if counts_light["2"] ==100:
                 print("植物は元気に育った。")
                 print("end1:成功エンド")
                 print("遊んでいただきありがとうございました。是非他のエンドも見つけてみてください。")
@@ -57,10 +57,10 @@ def fishplant_game():
         if choice =="1":
             print("水を与えた")
             counts_water[choice] += 1
-            if counts_water+counts_light-counts_uni-counts_uni>=10:
+            if counts_water["1"]+counts_light["2"]-counts_uni["3"]-counts_uni["3"]>=10:
                 print("植物は暴走した！")
                 print("植物はウニを食べたがっている！")
-            if counts_water+counts_light-counts_uni-counts_uni>=20:
+            if counts_water["1"]+counts_light["2"]-counts_uni["3"]-counts_uni["3"]>=20:
                 print("植物は逃げ出した！！")
                 print("end6:脱走エンド")
                 print("新しく始めますか？")
@@ -71,7 +71,7 @@ def fishplant_game():
                     fishplant_game()
                 else:
                     print("その選択肢は無効です。")
-            if counts_water-counts_light>=30:
+            if counts_water["1"]-counts_light["2"]>=30:
                 print("植物は元気に泳いでいった…")
                 print("end5:親離れエンド")
                 choice = input("1:新しく始める,2:進化後から始める")
@@ -85,10 +85,10 @@ def fishplant_game():
         if choice =="2":
             print("光を与えた")
             counts_light[choice] += 1
-            if counts_water+counts_light-counts_uni-counts_uni>=10:
+            if counts_water["1"]+counts_light["2"]-counts_uni["3"]-counts_uni["3"]>=10:
                 print("植物は暴走した！")
                 print("植物はウニを食べたがっている！")
-            if counts_water+counts_light-counts_uni-counts_uni>=20:
+            if counts_water["1"]+counts_light["2"]-counts_uni["3"]-counts_uni["3"]>=20:
                 print("植物は逃げ出した！！")
                 print("end6:脱走エンド")
                 print("新しく始めますか？")
@@ -99,9 +99,9 @@ def fishplant_game():
                     fishplant_game()
                 else:
                     print("その選択肢は無効です。")
-            if counts_light-counts_water>=10:
+            if counts_light["2"]-counts_water["1"]>=10:
                 print("【危険】植物は酸欠状態である！！")
-            if counts_light-counts_water>=20:
+            if counts_light["2"]-counts_water["1"]>=20:
                 print("植物は窒息してしまった…")
                 print("end7:Deth end")
                 print("新しく始めますか？")
@@ -116,11 +116,11 @@ def fishplant_game():
         if choice =="3":
             print("うにを与えた")
             counts_uni[choice] += 1
-            if counts_uni-counts_light>=20:
+            if counts_uni["3"]-counts_light["2"]>=20:
                 print("植物は喜んでいる")
-            if counts_uni-counts_water>=20:
+            if counts_uni["3"]-counts_water["1"]>=20:
                 print("植物は嬉しそうだ")
-            if counts_uni+counts_uni-counts_water-counts_light>=40:
+            if counts_uni["3"]+counts_uni["3"]-counts_water["1"]-counts_light["2"]>=40:
                 print("植物は笑顔で天寿を全うした。")
                 print("end3:幸せエンド")
                 choice = input("1:新しく始める,2:進化後から始める")
@@ -136,12 +136,13 @@ def fishplant_game():
 def dig_last():
     counts_dig ={"A":0}
     print("Aを連打して穴を掘りましょう")
-    choice = input("A")
-    if choice =="A":
-        counts_dig[choice] += 1
-    else:
-        print("その操作は無効です。")
-    if counts_dig >60:
+    while counts_dig["A"] <=60:
+        choice = input("A")
+        if choice =="A":
+            counts_dig[choice] += 1
+        else:
+            print("その操作は無効です。")
+    if counts_dig["A"] >60:
         print("埋める穴が掘れました")
         choice =input("1,埋める")
         if choice =="1":
@@ -159,3 +160,5 @@ def dig_last():
                 print("その操作は無効です。")
         else:
             print("その操作は無効です。")
+
+introduce_game()

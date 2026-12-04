@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="jp"><head>
+<html lang="ja"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base target="_self">
-    <title>XBP_Ray's デザイン演習ⅠⅡ</title>
+    <title>飲食店検索 | food.py コードガイド</title>
     <link rel="icon" href="../images/favicon.XR.PNG" sizes="any"> <!--ファビコン設定-->
     <style>
     /* 上部の固定文字設定 */
@@ -83,27 +83,268 @@
         /* 構造: 左右のズレ 上下のズレ ぼかしの強さ 影の色 */
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
     }
-    .API-body{
-        color:#708090;
-        font-size:30px;
-        text-align: center;
+    .food-page {
+        width: min(1120px, calc(100% - 40px));
+        margin: 24px auto 88px;
+        background: #fffafa;
+        color: #3d4b58;
+        font-size: 15px;
+        line-height: 1.8;
+        text-align: left;
     }
-    .API-body img{
+    .food-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
         align-items: center;
-        width: 80%;
+        gap: clamp(24px, 5vw, 56px);
+        padding: clamp(26px, 5vw, 58px);
+        border: 1px solid #e0e5e8;
+        border-radius: 12px;
+        background: #fffafa;
+        box-shadow: 0 16px 42px rgba(48, 65, 78, .08);
     }
-    .API-body-tytle{
-        color:#708090;
-        font-size: 50px;
-        text-align: center;
+    .food-eyebrow {
+        margin: 0 0 12px;
+        color: #8493a0;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .18em;
     }
-    .API-body-sab{
-        color:#708090;
-        font-size: 40px;
-        text-align: center;
-        text-decoration-line: underline;
-        text-underline-offset: 2px; 
-        text-decoration-thickness: 8px;
+    .food-hero h1 {
+        margin: 0;
+        color: #45596a;
+        font-family: Georgia, "Yu Mincho", serif;
+        font-size: clamp(34px, 5vw, 54px);
+        font-weight: 500;
+        line-height: 1.3;
+    }
+    .food-hero-copy {
+        max-width: 580px;
+        margin: 18px 0 0;
+        color: #667684;
+        font-size: 15px;
+        text-align: left;
+    }
+    .food-hero-visual {
+        overflow: visible;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+    .food-hero-visual img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .food-section {
+        margin-top: 68px;
+    }
+    .food-section-heading {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+    .food-section-index {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid #cbd4da;
+        border-radius: 50%;
+        color: #718392;
+        font-family: Georgia, serif;
+        font-size: 14px;
+    }
+    .food-section-heading .food-eyebrow {
+        margin-bottom: 2px;
+    }
+    .food-section-heading h2 {
+        margin: 0;
+        color: #465968;
+        font-family: Georgia, "Yu Mincho", serif;
+        font-size: clamp(24px, 3.2vw, 32px);
+        font-weight: 500;
+        line-height: 1.4;
+    }
+    .food-run {
+        display: grid;
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 22px;
+        padding: 22px 26px;
+        border: 1px solid #dfe5e9;
+        border-radius: 8px;
+        background: #f4f6f7;
+    }
+    .food-run h3 {
+        margin: 0 0 4px;
+        color: #4b5e6d;
+        font-size: 16px;
+    }
+    .food-run p {
+        margin: 0;
+        color: #6d7b86;
+        font-size: 13px;
+    }
+    .food-run pre {
+        overflow-x: auto;
+        margin: 0;
+        padding: 13px 16px;
+        border-radius: 5px;
+        background: #26333d;
+        color: #f2f5f6;
+        font: 14px/1.6 Consolas, "Courier New", monospace;
+    }
+    .food-steps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+    .food-step {
+        min-width: 0;
+        padding: 20px;
+        border: 1px solid #e1e6e9;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(48, 65, 78, .055);
+    }
+    .food-step-heading {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin-bottom: 14px;
+    }
+    .food-step-heading span {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
+        background: #e9eff2;
+        color: #657b8c;
+        font-family: Georgia, serif;
+        font-size: 13px;
+    }
+    .food-step h3 {
+        margin: 2px 0 0;
+        color: #4b5d6b;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.55;
+    }
+    .food-step p {
+        margin: 8px 0 0;
+        color: #77848d;
+        font-size: 13px;
+    }
+    .food-step img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #e5e9eb;
+        border-radius: 5px;
+        background: #f8f9fa;
+    }
+    .food-notice {
+        margin-top: 18px;
+        padding: 16px 20px;
+        border-left: 3px solid #8799a6;
+        border-radius: 0 6px 6px 0;
+        background: #eef2f4;
+        color: #5d6c77;
+        font-size: 13px;
+    }
+    .food-code-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+    .food-code-card {
+        padding: 22px;
+        border: 1px solid #e0e5e8;
+        border-radius: 8px;
+        background: #fff;
+    }
+    .food-code-card h3 {
+        margin: 0 0 9px;
+        color: #4a5e6d;
+        font-size: 16px;
+    }
+    .food-code-card p {
+        margin: 0;
+        color: #6d7a84;
+        font-size: 13px;
+    }
+    .food-code-card code {
+        padding: 2px 5px;
+        border-radius: 3px;
+        background: #eef2f4;
+        color: #405d72;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12px;
+    }
+    .food-source {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 24px;
+        padding: 22px 26px;
+        border-radius: 8px;
+        background: #e9eef1;
+    }
+    .food-source p {
+        margin: 0;
+        color: #596c7a;
+        font-size: 14px;
+    }
+    .food-source a {
+        display: inline-block;
+        flex: 0 0 auto;
+        padding: 10px 18px;
+        border: 1px solid #738796;
+        border-radius: 30px;
+        color: #4e6576;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .2s ease, color .2s ease;
+    }
+    .food-source a:hover,
+    .food-source a:focus-visible {
+        background: #526a7b;
+        color: #fff;
+    }
+    @media (max-width: 760px) {
+        .food-page {
+            width: min(100% - 28px, 620px);
+            margin-top: 18px;
+        }
+        .food-hero {
+            grid-template-columns: 1fr;
+            gap: 22px;
+            padding: 24px;
+        }
+        .food-run {
+            grid-template-columns: 1fr;
+            padding: 18px;
+        }
+        .food-steps,
+        .food-code-grid {
+            grid-template-columns: 1fr;
+        }
+        .food-section {
+            margin-top: 48px;
+        }
+        .food-source {
+            align-items: flex-start;
+            flex-direction: column;
+        }
     }
     </style>
 </head>
@@ -124,42 +365,94 @@
         </div>
     </div>
     <br>
-    <div class="API-body">
-        <br>
-        <div class="API-body-tytle">飲食店検索コード</div>
-        <br>
-        <div style="font-size:20px;">
-            飲食店検索コードは、ユーザーが一緒に行く相手や気分、希望価格、最寄り駅を選択することで、<br>
-            条件に合った飲食店を検索するためのコードです。<br>
-        </div>
-        <img src="./images/無題349_20261127143903.jpg" width="100%"><br>
-        <br>
-        <div class="API-body-sab"><botted>検索の手順</botted></div><br>
-        <div style="text-align: left; padding: 0px 50px;">
-            1.一緒に行く相手を選択する<br>
-            <img src="./images/スクリーンショット 2026-11-27 134822.png"><br>
-            <br>
-            2.その日の気分を選択する<br>
-            <img src="./images/スクリーンショット 2026-11-27 134839.png"><br>
-            <br>
-            3.希望価格を選択する<br>
-            <img src="./images/スクリーンショット 2026-11-27 134851.png"><br>
-            <br>
-            4.最寄り駅を入力する<br>
-            <img src="./images/スクリーンショット 2026-11-27 134920.png"><br>
-            <br>
-            5.検索結果を確認する<br>
-            <img src="./images/スクリーンショット 2026-11-27 134947.png"><br>
-            検索条件に当てはまるものがない場合は、検索結果が表示されません。<br>
-            <img src="./images/スクリーンショット 2026-11-27 135032.png"><br>
+    <main class="food-page">
+        <section class="food-hero">
+            <div>
+                <p class="food-eyebrow">PYTHON PROJECT / FOOD SEARCH</p>
+                <h1>飲食店検索コード</h1>
+                <p class="food-hero-copy">一緒に行く相手、料理ジャンル、希望価格、最寄り駅を選ぶと、条件に合った飲食店を検索するPythonプログラムです。</p>
+            </div>
+            <figure class="food-hero-visual">
+                <img src="./images/無題349_20261127143903.jpg" alt="検索条件のイメージ">
+            </figure>
+        </section>
 
-        </div>
-        <br>
-        <br>
-        <div class="pygamebody">
-            上記のコードDownloadLink
-            <a href="./files/food.py" style="color:#708090; font-size:50px;">code-file</a>
-        </div>
+        <section class="food-section" aria-labelledby="usage-title">
+            <div class="food-section-heading">
+                <span class="food-section-index">01</span>
+                <div>
+                    <p class="food-eyebrow">HOW TO USE</p>
+                    <h2 id="usage-title">使い方</h2>
+                </div>
+            </div>
+            <div class="food-run">
+                <div>
+                    <h3>ターミナルから起動</h3>
+                    <p>food.py を保存したフォルダーで、次のコマンドを実行します。</p>
+                </div>
+                <pre><code>python food.py</code></pre>
+            </div>
+            <div class="food-steps">
+                <article class="food-step">
+                    <div class="food-step-heading"><span>1</span><h3>一緒に行く相手を選ぶ</h3></div>
+                    <p>表示される選択肢から、A〜Fのキーを入力します。</p>
+                    <img src="./images/スクリーンショット 2026-11-27 134822.png" alt="相手を選ぶターミナル画面">
+                </article>
+                <article class="food-step">
+                    <div class="food-step-heading"><span>2</span><h3>料理ジャンルを選ぶ</h3></div>
+                    <p>和食・洋食を選ぶと、さらに細かい料理ジャンルを選択できます。</p>
+                    <img src="./images/スクリーンショット 2026-11-27 134839.png" alt="料理ジャンルを選ぶターミナル画面">
+                </article>
+                <article class="food-step">
+                    <div class="food-step-heading"><span>3</span><h3>希望価格を選ぶ</h3></div>
+                    <p>予算に近い価格帯を選択します。</p>
+                    <img src="./images/スクリーンショット 2026-11-27 134851.png" alt="価格帯を選ぶターミナル画面">
+                </article>
+                <article class="food-step">
+                    <div class="food-step-heading"><span>4</span><h3>最寄り駅を入力する</h3></div>
+                    <p>駅名を入力すると、その駅と選択条件をもとに検索します。</p>
+                    <img src="./images/スクリーンショット 2026-11-27 134920.png" alt="最寄り駅を入力するターミナル画面">
+                </article>
+                <article class="food-step">
+                    <div class="food-step-heading"><span>5</span><h3>検索結果を確認する</h3></div>
+                    <p>店名、ジャンル、駅、予算、住所などが表示されます。</p>
+                    <img src="./images/スクリーンショット 2026-11-27 134947.png" alt="飲食店の検索結果">
+                </article>
+            </div>
+            <aside class="food-notice">検索条件に当てはまるものがない場合は、検索結果が表示されません。</aside>
+        </section>
 
-    <br>
+        <section class="food-section" aria-labelledby="code-title">
+            <div class="food-section-heading">
+                <span class="food-section-index">02</span>
+                <div>
+                    <p class="food-eyebrow">INSIDE FOOD.PY</p>
+                    <h2 id="code-title">コード解説</h2>
+                </div>
+            </div>
+            <div class="food-code-grid">
+                <article class="food-code-card">
+                    <h3>選択肢をまとめる</h3>
+                    <p><code>COMPANIONS</code>、<code>GENRES</code>、<code>BUDGETS</code> などの辞書に、画面に表示する選択肢と検索に使うコードをまとめています。和食・洋食には個別の料理ジャンルも用意されています。</p>
+                </article>
+                <article class="food-code-card">
+                    <h3>入力を受け付ける</h3>
+                    <p><code>choose()</code> が選択肢を表示し、入力を大文字にそろえて確認します。無効なキーが入力された場合は、正しい選択肢が入るまで繰り返します。</p>
+                </article>
+                <article class="food-code-card">
+                    <h3>条件を組み立てて検索する</h3>
+                    <p><code>main()</code> が相手・ジャンル・価格・駅名を順に集めます。<code>search_restaurants()</code> は駅名や条件をURL用に変換してAPIへ送り、JSON形式の検索結果を取り出します。</p>
+                </article>
+                <article class="food-code-card">
+                    <h3>結果を読みやすく表示する</h3>
+                    <p><code>print_shop()</code> が店舗ごとの名前、ジャンル、駅、予算、住所などを表示します。情報がない項目には代わりの表示を使い、検索結果が空なら該当店舗がないことを伝えます。</p>
+                </article>
+            </div>
+            <aside class="food-notice">検索には Hot Pepper グルメサーチ API の認証キーが必要です。APIキーは公開ページや共有コードに記載せず、安全に管理してください。</aside>
+            <div class="food-source">
+                <p>コード全体はこちらから確認できます。</p>
+                <a href="./files/food.py" download>food.py をダウンロード</a>
+            </div>
+        </section>
+    </main>
 </body>
