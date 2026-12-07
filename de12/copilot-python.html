@@ -207,6 +207,35 @@
         color: rgba(255, 254, 250, .78);
         font-size: 15px;
     }
+    .app-link {
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 16px;
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 30px;
+        color: #fffefa;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+    .app-link:hover {
+        background: #fffefa;
+        color: var(--accent);
+    }
+    .bottom-app-link {
+        display: inline-block;
+        margin-top: 12px;
+        color: #707070;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+    .bottom-app-link:hover {
+        color: #707070;
+        text-decoration: underline;
+    }
     .hero-meta {
         display: flex;
         flex-wrap: wrap;
@@ -413,6 +442,7 @@
             <p class="eyebrow">A LITTLE GUIDE TO MEMENTO</p>
             <h1 id="page-title">好きなものを、<br>写真で集める。</h1>
             <p class="hero-copy">memento は、写真に日付やひとことを添えて、自分だけのコレクションをつくる小さなウェブアプリです。日々の「好き」を、あとから見返せるかたちに残します。</p>
+            <a class="app-link" href="https://mement-collection.netlify.app/" target="_blank" rel="noopener noreferrer">memento を開く ↗</a>
             <div class="hero-meta">
                 <span>写真と日付</span>
                 <span>ひとことメモ</span>
@@ -539,8 +569,11 @@
 }</code></pre>
             </div>
             <p class="code-note">このページでは元の manifest の内容をそのまま掲載しています。各 <code>src</code> はアプリ内のアイコン画像を指す相対パスです。</p>
+            <a class="bottom-app-link" href="https://mement-collection.netlify.app/" target="_blank" rel="noopener noreferrer">memento を開く ↗</a>
         </section>
 
-        <footer class="closing">memento / A personal collection of little things.</footer>
+        <footer class="closing">
+            memento / A personal collection of little things.
+        </footer>
     </main>
 </body>
