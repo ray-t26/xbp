@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PORTABLE UMBRELLA STAND</title>
+
+<style>
+
+/* 全体のデザイン */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #101315;
+    color: #f1f0e9;
+    font-family: Arial, "Noto Sans JP", sans-serif;
+    line-height: 1.9;
+}
+
+/* ヘッダー */
+
+header {
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #303638;
+}
+
+.logo {
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #a6adb0;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #c8b38b;
+}
+
+/* メイン */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+/* トップ画面 */
+
+.hero {
+    padding: 120px 0;
+    border-bottom: 1px solid #34393a;
+}
+
+.small-title {
+    color: #c8b38b;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 100px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+    margin: 30px 0;
+}
+
+.hero h1 span {
+    color: #c8b38b;
+}
+
+.hero p {
+    color: #a6adb0;
+    font-size: 17px;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid #c8b38b;
+    color: #c8b38b;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* 各セクション */
+
+section {
+    padding: 90px 0;
+    border-bottom: 1px solid #34393a;
+}
+
+.number {
+    color: #c8b38b;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+h2 {
+    font-size: clamp(26px, 4vw, 40px);
+    margin: 15px 0 30px;
+}
+
+.description {
+    color: #b8bfc0;
+    font-size: 16px;
+    max-width: 850px;
+}
+
+/* 写真ギャラリー */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.card {
+    background: #1b2023;
+    padding: 12px 12px 25px;
+    border: 1px solid #30383a;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #c8b38b;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.card h3 {
+    margin: 20px 10px 10px;
+    font-size: 18px;
+}
+
+.card p {
+    color: #a6adb0;
+    font-size: 14px;
+    margin: 0 10px;
+}
+
+/* 制作ツール */
+
+.tools {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.tool {
+    border: 1px solid #565c5d;
+    padding: 12px 25px;
+    color: #f1f0e9;
+    font-size: 14px;
+}
+
+/* フッター */
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    color: #7d8587;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* スマートフォン対応 */
+
+@media screen and (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+
+    .hero {
+        padding: 80px 0;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- ヘッダー -->
+
+<header>
+
+    <div class="logo">
+        for others / 03
+    </div>
+
+    <nav>
+        <a href="#concept">CONCEPT</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#process">PROCESS</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+<!-- トップ -->
+
+<div class="hero">
+
+    <div class="small-title">
+        PRODUCT DESIGN / UNIVERSITY PROJECT
+    </div>
+
+    <h1>
+        PORTABLE<br>
+        UMBRELLA<br>
+        STAND<span>.</span>
+    </h1>
+
+    <p>
+        電車のどの席でも、傘の置き場所を。<br>
+        2つの円から生まれた、折りたためる携帯型傘立て。
+    </p>
+
+    <div class="tag">
+        COMPACT × PORTABLE
+    </div>
+
+</div>
+
+
+<!-- 制作背景 -->
+
+<section id="concept">
+
+    <div class="number">
+        01 / CONCEPT
+    </div>
+
+    <h2>
+        日常の小さな不便を、<br>
+        デザインで解決する。
+    </h2>
+
+    <p class="description">
+
+        電車内で、傘を置くために
+        わざわざ端の席へ移動する人がいます。
+
+        <br><br>
+
+        端の席には傘を置ける場所がある一方、
+        中央の席にはそのような場所がありません。
+
+        <br><br>
+
+        そこで、どの席に座っていても
+        傘を置けるように、
+        持ち運び可能な傘立てを制作しました。
+
+        <br><br>
+
+        2つの円を組み合わせた
+        シンプルな構造を採用しています。
+
+        <br><br>
+
+        使用時には傘を支え、
+        持ち運ぶ際にはコンパクトに
+        折りたためることが特徴です。
+
+    </p>
+
+</section>
+
+
+<!-- 写真 -->
+
+<section id="gallery">
+
+    <div class="number">
+        02 / GALLERY
+    </div>
+
+    <h2>
+        PRODUCT GALLERY
+    </h2>
+
+    <p class="description">
+        完成した傘立ての形状、使用方法、
+        持ち運び時の状態を紹介します。
+    </p>
+
+
+    <div class="gallery">
+
+
+        <!-- ① 完成図 -->
+
+        <div class="card">
+
+            <img
+                src="./images/PXL_20261212_161425127.MP.jpg"
+                alt="傘立ての完成図"
+            >
+
+            <h3>
+                01 / 完成図
+            </h3>
+
+            <p>
+                2つの円を組み合わせた、
+                シンプルで機能的なデザイン。
+            </p>
+
+        </div>
+
+
+
+        <!-- ② 使用図 -->
+
+        <div class="card">
+
+            <img
+                src="./images/PXL_20261212_161325174.MP.jpg"
+                alt="傘立ての使用図"
+            >
+
+            <h3>
+                02 / 使用図
+            </h3>
+
+            <p>
+                足で本体を押さえることで、
+                傘を支えることができます。
+
+                <br><br>
+
+                写真では裸足で使用していますが、
+                本来は靴を履いた状態で
+                押さえることを想定しています。
+
+                <br><br>
+
+                そのため、簡単に押さえて
+                使用することができます。
+            </p>
+
+        </div>
+
+
+
+        <!-- ③ 持ち運び図 -->
+
+        <div class="card">
+
+            <img
+                src="./images/PXL_20261212_161440782.MP~2.jpg"
+                alt="傘立ての持ち運び図"
+            >
+
+            <h3>
+                03 / 持ち運び図
+            </h3>
+
+            <p>
+                2つの円を折りたたむことで、
+                コンパクトな形状になります。
+
+                <br><br>
+
+                使用しないときにも
+                持ち運びやすい設計です。
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- 制作方法 -->
+
+<section id="process">
+
+    <div class="number">
+        03 / PRODUCTION
+    </div>
+
+    <h2>
+        DESIGN & PRODUCTION
+    </h2>
+
+    <p class="description">
+
+        3D CADソフト「Fusion」を使用して
+        傘立ての形状を設計しました。
+
+        <br><br>
+
+        設計したデータをもとに、
+        3Dプリンターを使用して
+        実物を制作しました。
+
+    </p>
+
+    <div class="tools">
+
+        <div class="tool">
+            FUSION
+        </div>
+
+        <div class="tool">
+            3D PRINTER
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- フッター -->
+
+<footer>
+
+    PORTABLE UMBRELLA STAND
+
+    <br><br>
+
+    UNIVERSITY DESIGN PROJECT
+
+</footer>
+
+
+</body>
+</html>
