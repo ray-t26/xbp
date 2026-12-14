@@ -218,8 +218,187 @@ footer {
     .gallery {
         grid-template-columns: 1fr;
     }
+    .hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+/* タイトル */
+
+.hero-text {
+    min-width: 0;
+}
+
+.hero-text h1 {
+    font-size: clamp(35px, 5.5vw, 75px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+/* AI画像 */
+
+.hero-image {
+    width: 100%;
+    min-width: 0;
+}
+
+.hero-image img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+
+    border-radius: 4px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.5);
+
+    transition: transform 0.4s ease;
+}
+
+/* PCで画像にカーソルを合わせたとき */
+
+.hero-image img:hover {
+    transform: scale(1.03);
+}
+
+
+/* ==========================
+   スマートフォン対応
+========================== */
+
+@media screen and (max-width: 768px) {
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    /* 縦並びに変更 */
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    /* タイトルサイズ */
+
+    .hero-text h1 {
+        font-size: clamp(28px, 8vw, 45px);
+        letter-spacing: -1px;
+        overflow-wrap: anywhere;
+    }
+
+    /* AI画像 */
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 4px;
+    }
 
 }
+
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* メインコンテンツ */
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* タイトルと画像 */
+
+.hero-content {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+    gap: 30px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* タイトル */
+
+.hero-text {
+    min-width: 0;
+    width: 100%;
+}
+
+.hero-text h1 {
+    font-size: clamp(28px, 4.5vw, 65px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    overflow-wrap: anywhere;
+}
+
+/* 画像 */
+
+.hero-image {
+    width: 100%;
+    min-width: 0;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* ==========================
+   スマホ対応
+========================== */
+
+@media screen and (max-width: 768px) {
+
+    .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(28px, 8vw, 45px);
+        letter-spacing: -1px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+    }
+
+}
+
+
 
 </style>
 </head>
@@ -250,26 +429,49 @@ footer {
 
 <div class="hero">
 
-    <div class="small-title">
-        PRODUCT DESIGN / UNIVERSITY PROJECT
-    </div>
+    <div class="hero-content">
 
-    <h1>
-        PORTABLE<br>
-        UMBRELLA<br>
-        STAND<span>.</span>
-    </h1>
+        <!-- 左側：タイトル -->
 
-    <p>
-        電車のどの席でも、傘の置き場所を。<br>
-        2つの円から生まれた、折りたためる携帯型傘立て。
-    </p>
+        <div class="hero-text">
 
-    <div class="tag">
-        COMPACT × PORTABLE
+            <div class="small-title">
+                PRODUCT DESIGN / UNIVERSITY PROJECT
+            </div>
+
+            <h1>
+                PORTABLE<br>
+                UMBRELLA<br>
+                STAND<span>.</span>
+            </h1>
+
+            <p>
+                電車のどの席でも、傘の置き場所を。<br>
+                2つの円から生まれた、折りたためる携帯型傘立て。
+            </p>
+
+            <div class="tag">
+                COMPACT × PORTABLE
+            </div>
+
+        </div>
+
+
+        <!-- 右側：AIイメージ画像 -->
+
+        <div class="hero-image">
+
+            <img
+                src="./images/1000020226.jpg"
+                alt="傘立てのコンセプトイメージ"
+            >
+
+        </div>
+
     </div>
 
 </div>
+
 
 
 <!-- 制作背景 -->
