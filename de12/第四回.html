@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="jp"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base target="_self">
+    <title>XBP_Ray's デザイン演習ⅠⅡ</title>
+    <link rel="icon" href="../images/favicon.XR.PNG" sizes="any"> <!--ファビコン設定-->
+    <style>
+    /* 上部の固定文字設定 */
+    .top-left-fixed{
+        position: flex;
+        top: 10px;
+        left: 10px;
+        font-size: 18px;
+        color: #708090; /* カラーコードslategray */
+        x-index: 9999; /* ほかの要素より手前に表示 */
+        background-color: #dcdcdc; /* カラーコードgainsboro */
+        padding: 4px 8px; /* 内側の余白 */
+        border-radius: 4px;
+    }
+    /* 背景色設定 */
+    body{
+        background-color: #fffafa; /* カラーコードsnow */
+        margin: 0; /* 内側の余白 */
+        min-height: 100vh; /* 要素の高さの最小値を100％にする */
+    }
+    /*外枠(はみ出た部分を隠す)*/
+    .wrap{
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+    }
+    /*横並びにする部分*/
+    .slideshow{
+        display: flex;
+        width: max-content;
+        animation: slideMove 20s linear infinite;
+    }
+    /*各スライドのタイトル*/
+    .content{
+        width: 400px;
+        height: 60px;
+        background-color: #d3d3d3;/*カラーコードlightgray*/
+        margin-right: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    /*アニメーションの定義*/
+    @keyframes slideMove {
+        0%{
+            transform: translateX(-50%);
+        }
+    }
+    /*マウスを乗せたときに動きを止める*/
+    .slideshow:hover {
+        animation-play-state: paused;
+    }
+    /*画像横並びの設定*/
+    .image-link-box {
+        display: flex;         /* 横並びにする */
+        gap: 30px;             /* 画像と画像の間のすき間 */
+        justify-content: center; /* 中央に配置 */
+        margin: 0px 30px 50px 30px;
+    }
+    .image-link-box a {
+        display: block;      /* リンクのクリックエリアを画像全体に広げる */
+        max-width: 100%;     /* 親要素からはみ出さないようにする */
+    } 
+    /* 画像（imgタグ）のレスポンシブ対応 */
+    .image-link-box img {
+        width: 100%;         /* 幅いっぱいに広げる */
+        height: auto;        /* 縦横比を維持する */
+        vertical-align: bottom; /* 画像の下に謎の隙間ができるのを防ぐ */
+        justify-content: center;
+    }
+    /* マウスを乗せたときの処理 */
+    .floating-img:hover {
+         /* Y軸（縦方向）に-10px移動させて上に浮かせる */
+        transform: translateY(-10px);
+      
+        /* ぼかした影をつけて立体感を出す */
+        /* 構造: 左右のズレ 上下のズレ ぼかしの強さ 影の色 */
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+    :root {
+    --ink: #293746;
+    --muted: #748291;
+    --blue: #527493;
+    --paper: #f5f7fa;
+    }
+
+    * {
+    box-sizing: border-box;
+    }
+
+
+    .questions {
+    display: grid;
+    gap: 14px;
+    width: min(100%, 760px);
+    margin: 0 auto;
+    }
+
+    .question-card {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 24px 27px;
+    border: 1px solid rgba(225, 231, 238, .96);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, .86);
+    box-shadow: 0 8px 25px rgba(45, 59, 75, .04);
+    transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .question-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(45, 59, 75, .09);
+    }
+
+    .number {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    color: var(--blue);
+    background: #eaf0f6;
+    font-size: 17px;
+    font-weight: 700;
+    }
+
+    .question-content {
+    min-width: 0;
+    }
+
+    .question-label {
+    display: block;
+    margin-bottom: 4px;
+    color: #8999a9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    }
+
+    .question-card h2 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.65;
+    font-weight: 600;
+    }
+
+    .hint {
+    margin: 8px 0 0;
+    color: #8491a0;
+    font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    .question-card {
+        grid-template-columns: 42px 1fr;
+        gap: 13px;
+        padding: 19px 17px;
+        border-radius: 15px;
+    }
+
+    .number {
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+        font-size: 15px;
+    }
+
+    .question-card h2 {
+        font-size: 15px;
+    }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+    }
+    </style>
+</head>
+<body>
+    <div class="top-left-fixed">Ray's Portfolio</div>
+    <div style="text-align: center;"> <!-- 文字を中央に固定 -->
+        <span style="font-size: 50px; color: #708090;">XBP</span><br>
+    <span style="font-size: 18px; color: #708090;">Anthropology×Design×Technology×Business</span></div><br>
+
+    <div class="wrap">
+        <div class="slideshow">
+            <div class="content"><a href="../digi_fab/index.html" style="color: #808080;">デジタルファブリケーション</a></div>
+            <div class="content"><a href="./index.html" style="color: #808080;">デザイン演習ⅠⅡ</a></div>
+            <div class="content"><a href="../index.html" style="color: #808080;">Topページ</a></div>
+            <div class="content"><a href="../digi_fab/index.html" style="color: #808080;">デジタルファブリケーション</a></div>
+            <div class="content"><a href="./index.html" style="color: #808080;">デザイン演習ⅠⅡ</a></div>
+            <div class="content"><a href="../index.html" style="color: #808080;">Topページ</a></div>
+        </div>
+    </div>
+    <br>
+<br>
+<br>
+  <main class="questions" aria-label="質問一覧">
+    <!-- 質問文やヒントは、好きな内容に書き換えて使えます。 -->
+
+    <article class="question-card">
+      <span class="number" aria-hidden="true">01</span>
+      <div class="question-content">
+        <span class="question-label">QUESTION 01</span>
+        <h2>市庁舎が移転して現在Basegateという施設に変わっていますが、行ったことはありますか？</h2>
+        <p class="hint">Basegate_2026年3月19日, 旧市庁舎跡地にオープンした複合施設</p>
+          </div>
+    </article>
+
+    <article class="question-card">
+      <span class="number" aria-hidden="true">02</span>
+      <div class="question-content">
+        <span class="question-label">QUESTION 02</span>
+        <h2>地下鉄が出来た際、初めて乗った時の気持ちをお聞かせください。</h2>
+        <p class="hint">1972年（昭和47年）12月16日に開業</p>
+      </div>
+    </article>
+
+    <article class="question-card">
+      <span class="number" aria-hidden="true">03</span>
+      <div class="question-content">
+        <span class="question-label">QUESTION 03</span>
+        <h2>地下鉄が本牧にも通ってたほうがよかったと感じますか？</h2>
+        <p class="hint">本牧は工事中の渋滞や財政難もあり、住民から反対の声が多かった。</p>
+      </div>
+    </article>
+
+    <article class="question-card">
+      <span class="number" aria-hidden="true">04</span>
+      <div class="question-content">
+        <span class="question-label">QUESTION 04</span>
+        <h2>変わってほしくなかったものはありますか？</h2>
+        <p class="hint"></p>
+      </div>
+    </article>
+
+    <article class="question-card">
+      <span class="number" aria-hidden="true">05</span>
+      <div class="question-content">
+        <span class="question-label">QUESTION 05</span>
+        <h2>学生のときよく行ってた施設を教えてください。</h2>
+        <p class="hint">ビブレやコスモワールド以外に、横浜ドリームランドという施設があった（親会社ダイエー、2002年閉園）</p>
+      </div>
+    </article>
+
+    <br>
+    <br>
+  </main>
+
+
+</body>
